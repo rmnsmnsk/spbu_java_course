@@ -9,7 +9,7 @@ class StringListTest {
     private StringList list;
 
     @BeforeEach
-    void setup(){
+    void setup() {
         list = new StringList();
     }
 

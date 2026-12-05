@@ -6,7 +6,7 @@ import src.task1.StringSet;
 import java.awt.*;
 
 public class Main {
-    static void main() {
+    public static void main(String[] args) {
         StringSet stringSet = new StringSet();
 
         stringSet.put("1");
@@ -19,7 +19,6 @@ public class Main {
         stringSet.put("10");
         stringSet.put("8");
         System.out.println("size: " + stringSet.getSize());
-
 
         System.out.println("7: " + stringSet.contains("7"));
         System.out.println("1: " + stringSet.contains("1"));
