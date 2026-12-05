@@ -82,7 +82,7 @@ public class StringSet {
     private void resize() {
         System.out.println("resize");
         capacity *= 2;
-        ArrayList<StringList> newArray = new ArrayList<StringList>(capacity);
+        var newArray = new ArrayList<StringList>(capacity);
         init(newArray);
 
         for (int i = 0; i < array.size(); i++) {
