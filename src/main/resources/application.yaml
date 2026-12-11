@@ -1,3 +1,32 @@
 spring:
   application:
     name: helpdesk
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/helpdesk
+    username: helpdesk
+    password: helpdesk
+    hikari:
+      pool-name: helpdesk-pool
+      maximum-pool-size: 10          # больше соединений не будет никогда
+      connection-timeout: 30000      # сколько ждать свободное соединение, мс
+      max-lifetime: 1800000          # соединение пересоздаётся раз в 30 минут
+      data-source-properties:
+        ApplicationName: helpdesk  # видно в pg_stat_activity
+
+  liquibase:
+    change-log: classpath:db/changelog/changelog.xml
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate             # схему создаёт Liquibase, Hibernate только проверяет
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    org.hibernate.SQL: debug                 # каждый SQL, который выполняет Hibernate
+    # org.hibernate.orm.jdbc.bind: trace     # значения параметров
+    com.zaxxer.hikari.HikariConfig: debug    # итоговые настройки пула при старте
