@@ -6,9 +6,9 @@
         https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
     <changeSet id="v1.0-create-schema-and-table-tickets" author="stuffacc">
-        <sqlFile path="commit/001-create-schema-and table-tickets.sql" relativeToChangelogFile="true"/>
+        <sqlFile path="commit/001-create-table-tickets.sql" relativeToChangelogFile="true"/>
         <rollback>
-            <sqlFile path="rollback/001-drop-schema-and table-tickets.sql" relativeToChangelogFile="true"/>
+            <sqlFile path="rollback/001-drop-table-tickets.sql" relativeToChangelogFile="true"/>
         </rollback>
     </changeSet>
 
